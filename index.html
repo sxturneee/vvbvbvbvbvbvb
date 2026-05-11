@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MRS | Gestión Integral de Residuos Sólidos en Lima y Cañete</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<script>tailwind.config={theme:{extend:{colors:{gf:'#1a6b3c',gfd:'#134d2c',gfl:'#228b50',gl:'#6abf4b',gll:'#84d15f',gld:'#52a036'}}}}</script>
+<style>
+        *{font-family:'Inter',sans-serif;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        .page{display:none;}.page.active{display:block;}
+
+        /* NAV */
+        .nav-link{position:relative;padding-bottom:3px;font-weight:600;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:#374151;transition:color .3s;}
+        .nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#1a6b3c,#6abf4b);border-radius:2px;transition:width .35s ease;}
+        .nav-link:hover,.nav-link.active{color:#1a6b3c;}
+        .nav-link:hover::after,.nav-link.active::after{width:100%;}
+        #navbar{backdrop-filter:blur(16px);transition:box-shadow .4s,background .4s;}
+        #navbar.scrolled{background:rgba(255,255,255,.98)!important;box-shadow:0 2px 24px rgba(26,107,60,.1);}
+
+        /* PARTICLES */
+        #ptc{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none;}
+        .ptc{position:absolute;border-radius:50%;animation:floatUp linear infinite;}
+        @keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:.18;}50%{opacity:.35;}100%{transform:translateY(-115vh) rotate(700deg);opacity:0;}}
+
+        /* REVEALS */
+        .rev{opacity:0;transform:translateY(38px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);}
+        .rev.on{opacity:1;transform:translateY(0);}
+        .rev-l{opacity:0;transform:translateX(-52px);transition:opacity .85s cubic-bezier(.4,0,.2,1),transform .85s cubic-bezier(.4,0,.2,1);}
+        .rev-l.on{opacity:1;transform:translateX(0);}
+        .rev-r{opacity:0;transform:translateX(52px);transition:opacity .85s cubic-bezier(.4,0,.2,1),transform .85s cubic-bezier(.4,0,.2,1);}
+        .rev-r.on{opacity:1;transform:translateX(0);}
+        .d1{transition-delay:.1s!important;}.d2{transition-delay:.2s!important;}
+        .d3{transition-delay:.3s!important;}.d4{transition-delay:.4s!important;}
+        .d5{transition-delay:.5s!important;}.d6{transition-delay:.6s!important;}
+
+        /* BUTTONS */
+        .btn-p{background:linear-gradient(135deg,#1a6b3c,#228b50);color:#fff;font-weight:700;border-radius:.875rem;transition:all .3s;}
+        .btn-p:hover{background:linear-gradient(135deg,#134d2c,#1a6b3c);transform:translateY(-3px);box-shadow:0 14px 32px rgba(26,107,60,.42);}
+        .btn-o{border:2px solid #1a6b3c;color:#1a6b3c;font-weight:700;border-radius:.875rem;transition:all .3s;}
+        .btn-o:hover{background:#1a6b3c;color:#fff;transform:translateY(-2px);}
+
+        /* WA */
+        .wa{animation:wap 2.5s infinite;transition:transform .3s;}
+        .wa:hover{animation:none;transform:scale(1.13)!important;}
+        @keyframes wap{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}60%{box-shadow:0 0 0 18px rgba(37,211,102,0);}}
+
+        /* MISC */
+        .hgrad{background:linear-gradient(135deg,#6abf4b,#84d15f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+        .sdiv{width:52px;height:4px;background:linear-gradient(90deg,#1a6b3c,#6abf4b);border-radius:2px;}
+        @keyframes lf{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+        .lf{animation:lf 3.5s ease-in-out infinite;}
+
+        /* CARD */
+        .sc{transition:transform .4s cubic-bezier(.4,0,.2,1),box-shadow .4s;will-change:transform;}
+        .sc:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 28px 56px rgba(26,107,60,.18);}
+        .sc .ci img{transition:transform .6s ease;}
+        .sc:hover .ci img{transform:scale(1.08);}
+        .sc .si{transition:all .4s;}
+        .sc:hover .si{background:linear-gradient(135deg,#1a6b3c,#6abf4b);transform:scale(1.12) rotate(-5deg);}
+
+        /* IMG */
+        .iz{overflow:hidden;border-radius:1.5rem;}
+        .iz img{transition:transform .55s ease;width:100%;height:100%;object-fit:cover;}
+        .iz:hover img{transform:scale(1.06);}
+
+        /* MARQUEE */
+        .mqt{display:flex;gap:3.5rem;animation:mqr 22s linear infinite;}
+        @keyframes mqr{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+        .mqw{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);}
+
+        /* MOBILE MENU */
+        #mobm{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+        #mobm.open{max-height:500px;}
+
+        /* MAP */
+        .mapw{border-radius:1.5rem;overflow:hidden;box-shadow:0 20px 60px rgba(26,107,60,.16);border:3px solid rgba(106,191,75,.25);}
+
+        /* STAT */
+        .stc{transition:all .3s;}.stc:hover{transform:scale(1.07);}
+
+        /* FORM */
+        .fi{width:100%;border:2px solid #e5e7eb;border-radius:.875rem;padding:.875rem 1rem;font-size:.875rem;color:#374151;background:#f9fafb;transition:all .3s;outline:none;}
+        .fi:focus{border-color:#1a6b3c;background:#fff;box-shadow:0 0 0 4px rgba(26,107,60,.1);}
+        .fsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231a6b3c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:1.2rem;}
+
+        /* GEO */
+        .geo{position:absolute;border-radius:50%;filter:blur(75px);pointer-events:none;}
+
+        /* SHINE */
+        .shine{position:relative;overflow:hidden;}
+        .shine::after{content:'';position:absolute;top:-50%;left:-75%;width:50%;height:200%;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:skewX(-15deg);animation:shinea 3.5s infinite;}
+        @keyframes shinea{0%{left:-75%;}100%{left:130%;}}
+
+        /* WHY */
+        .wc{transition:all .3s;}.wc:hover{background:rgba(26,107,60,.05);transform:translateX(5px);}
+        .wi{transition:transform .35s;}.wc:hover .wi{transform:scale(1.14) rotate(-7deg);}
+
+        /* BADGE GLOW */
+        @keyframes bg2{0%,100%{box-shadow:0 0 0 0 rgba(106,191,75,.25);}50%{box-shadow:0 0 20px 8px rgba(106,191,75,.12);}}
+        .bglow{animation:bg2 2.5s ease-in-out infinite;}
+
+        /* GRAD ANIMATE */
+        @keyframes gsa{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+        .ganim{background-size:200% 200%;animation:gsa 7s ease infinite;}
+
+        /* PROCESS */
+        .pst:hover .pn{background:linear-gradient(135deg,#1a6b3c,#6abf4b);color:#fff;}
+        .pn{transition:all .35s;}
+
+        /* NOSOTROS IMAGE */
+        .nos-wrapper{position:relative;height:520px;}
+        .nos-main{position:absolute;left:0;top:0;width:58%;height:100%;border-radius:1.5rem;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.18);}
+        .nos-main img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+        .nos-main:hover img{transform:scale(1.04);}
+        .nos-top{position:absolute;right:0;top:0;width:40%;height:48%;border-radius:1.2rem;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.15);}
+        .nos-top img,.nos-bot img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+        .nos-top:hover img,.nos-bot:hover img{transform:scale(1.05);}
+        .nos-bot{position:absolute;right:0;bottom:0;width:40%;height:48%;border-radius:1.2rem;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.15);}
+        .nos-badge1{position:absolute;top:-18px;left:-18px;z-index:10;background:linear-gradient(135deg,#134d2c,#1a6b3c);color:white;border-radius:1rem;padding:14px 18px;box-shadow:0 10px 30px rgba(19,77,44,.4);}
+        .nos-badge2{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);z-index:10;background:white;border-radius:1rem;padding:12px 18px;box-shadow:0 12px 35px rgba(0,0,0,.12);white-space:nowrap;}
+
+        /* TRUCK SHOWCASE */
+        .truck-img{position:relative;border-radius:2rem;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.2);}
+        .truck-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;}
+        .truck-img:hover img{transform:scale(1.03);}
+
+        /* SEDE CARD */
+        .sede-card{transition:all .35s;border:2px solid transparent;}
+        .sede-card:hover{border-color:#6abf4b;transform:translateY(-6px);box-shadow:0 20px 50px rgba(26,107,60,.15);}
+
+        .reg-badge{background:linear-gradient(135deg,#1a6b3c,#6abf4b);border-radius:1rem;padding:2px;display:inline-block;}
+        .reg-inner{background:white;border-radius:calc(1rem - 2px);padding:12px 16px;}
+    </style>
+<meta content="MRS brinda manejo, transporte, comercialización, destrucción notarial, residuos peligrosos, espacios confinados y saneamiento ambiental en Lima y Cañete." name="description"/>
+<style>
+/* Ajustes finales de pulido */
+.card-polish, .sc, .sede-card { box-shadow: 0 18px 45px rgba(15, 23, 42, .08); }
+.sc img, .sede-card img, .truck-img img { object-position: center; }
+.page h1, .page h2, .page h3 { letter-spacing: -0.03em; }
+@media (max-width: 768px){
+  .page h1{font-size:2.35rem!important;line-height:1.08!important;}
+  .page h2{font-size:2rem!important;line-height:1.12!important;}
+  .nos-wrapper{height:auto!important;display:grid;gap:1rem;}
+  .nos-main,.nos-top,.nos-bot{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:260px!important;}
+}
+</style>
+<style id="fix-final-bugs">
+img{max-width:100%;display:block;}
+.sc img,.sede-card img,.truck-img img,.nos-main img,.nos-top img,.nos-bot img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center!important;
+}
+.sc,.sede-card,.nos-main,.nos-top,.nos-bot,.truck-img{
+    overflow:hidden!important;
+}
+.nos-wrapper{
+    overflow:visible!important;
+}
+@media(max-width:768px){
+    .nos-wrapper{height:auto!important;display:grid!important;grid-template-columns:1fr!important;gap:1rem!important;}
+    .nos-main,.nos-top,.nos-bot{position:relative!important;width:100%!important;height:260px!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;}
+}
+</style>
+<style id="rediseno-premium">
+:root{
+  --brand-dark:#0f3b28;
+  --brand-mid:#1e6a41;
+  --brand-light:#7ecb5a;
+  --brand-soft:#f3f8f4;
+}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(180deg,#f7faf8 0%,#ffffff 40%,#f3f8f4 100%);
+  color:#1f2937;
+}
+img{display:block;max-width:100%}
+nav, header{
+  backdrop-filter:saturate(140%) blur(10px);
+}
+#home-hero{
+  min-height:100vh;
+}
+#home-hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(126,203,90,.14), transparent 28%),
+    linear-gradient(90deg, rgba(9,29,20,.88) 0%, rgba(11,40,27,.72) 34%, rgba(11,40,27,.42) 60%, rgba(11,40,27,.15) 100%);
+  z-index:1;
+}
+#home-hero .relative.z-10{position:relative;z-index:3!important}
+#home-hero .absolute, #page-nosotros section.relative .absolute, #page-contacto section.relative .absolute, #page-servicios section.relative .absolute{
+  filter:saturate(1.05) contrast(1.02);
+}
+#home-hero .grid.lg\:grid-cols-2{
+  align-items:center;
+}
+#home-hero .glass-stat,
+#home-hero .stat,
+#home-hero .rounded-3xl.bg-white\/10{
+  backdrop-filter:blur(12px);
+}
+.sc, .sede-card, .truck-img, .nos-main, .nos-top, .nos-bot{
+  overflow:hidden!important;
+  border-radius:1.5rem!important;
+}
+.sc{
+  border:1px solid rgba(15,59,40,.07);
+  box-shadow:0 16px 40px rgba(14,33,23,.08);
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.sc:hover{
+  transform:translateY(-8px);
+  box-shadow:0 24px 52px rgba(14,33,23,.12);
+  border-color:rgba(30,106,65,.18);
+}
+.si{
+  background:linear-gradient(135deg, rgba(30,106,65,.12), rgba(126,203,90,.18))!important;
+}
+#home-flota, #home-servicios, #home-contacto-cta{
+  background:
+    radial-gradient(circle at top right, rgba(126,203,90,.08), transparent 26%),
+    linear-gradient(180deg,#ffffff 0%, #f8fbf9 100%);
+}
+#home-nosotros, #page-nosotros{
+  background:
+    linear-gradient(180deg,#f5f9f6 0%, #eef6f0 100%);
+}
+#home-sedes{
+  background:#ffffff;
+}
+#home-sectores{
+  background:linear-gradient(90deg,#0f3b28 0%, #1b5f3c 50%, #0f3b28 100%);
+  color:white;
+}
+#home-sectores *{color:white!important}
+#home-sectores .track, #home-sectores .marquee{opacity:.95}
+.sdiv{
+  height:4px!important;
+  width:64px!important;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,var(--brand-mid),var(--brand-light))!important;
+}
+.hgrad{
+  background:linear-gradient(90deg,#84d65d 0%, #4cb561 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.btn-p{
+  background:linear-gradient(135deg,var(--brand-mid),#2b8a57)!important;
+  border:0!important;
+  box-shadow:0 12px 30px rgba(30,106,65,.25);
+}
+.btn-p:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 36px rgba(30,106,65,.32);
+}
+.btn-o{
+  border:2px solid rgba(30,106,65,.18)!important;
+  color:var(--brand-dark)!important;
+  background:white!important;
+}
+.btn-o:hover{
+  background:#f5fbf6!important;
+  border-color:rgba(30,106,65,.28)!important;
+}
+.nos-wrapper{
+  filter:drop-shadow(0 18px 34px rgba(18,48,32,.10));
+}
+.nos-badge1, .nos-badge2{
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.35);
+}
+.sede-card{
+  border:1px solid rgba(15,59,40,.06);
+  box-shadow:0 16px 32px rgba(14,33,23,.07);
+}
+.sede-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 22px 44px rgba(14,33,23,.10);
+}
+footer{
+  background:#0f3b28!important;
+}
+footer h3, footer h4, footer p, footer li, footer a, footer span{
+  color:#d9e7dd!important;
+}
+@media (max-width:768px){
+  #home-hero{
+    min-height:auto;
+  }
+  #home-hero .py-20{padding-top:7rem!important;padding-bottom:5rem!important}
+}
+</style>
+
+<style id="subpages-redesign-v2">
+.page-hero-card{backdrop-filter:blur(10px);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 45px rgba(0,0,0,.12)}
+.crumb{display:inline-flex;gap:.5rem;align-items:center;color:rgba(255,255,255,.76);font-size:.9rem}
+.crumb span{color:#8bd764;font-weight:700}
+.info-card{background:linear-gradient(135deg,rgba(26,107,60,.06),rgba(106,191,75,.10));border:1px solid rgba(26,107,60,.10);box-shadow:0 10px 30px rgba(16,36,25,.06)}
+.soft-card{background:#fff;border:1px solid rgba(15,59,40,.08);box-shadow:0 16px 36px rgba(14,33,23,.08)}
+.soft-card:hover{transform:translateY(-4px);box-shadow:0 24px 42px rgba(14,33,23,.12)}
+.stat-pill{background:linear-gradient(135deg,#134d2c,#228b50);color:white;box-shadow:0 14px 30px rgba(19,77,44,.18)}
+.stat-lite{background:white;border:1px solid rgba(15,59,40,.08);box-shadow:0 10px 24px rgba(14,33,23,.06)}
+.tl-item{position:relative;padding-left:4.5rem}
+.tl-item:before{content:'';position:absolute;left:1.25rem;top:3rem;bottom:-1rem;width:2px;background:linear-gradient(180deg,#1a6b3c,#6abf4b)}
+.tl-item:last-child:before{display:none}
+.tl-dot{position:absolute;left:0;top:0;width:2.5rem;height:2.5rem;border-radius:999px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#134d2c,#6abf4b);color:#fff;font-weight:900;font-size:.85rem;box-shadow:0 10px 22px rgba(19,77,44,.18)}
+.service-photo{border-radius:2rem;overflow:hidden;box-shadow:0 24px 50px rgba(14,33,23,.14);min-height:26rem}
+.service-photo img{width:100%;height:100%;object-fit:cover}
+.service-shell{position:relative}
+.service-shell:after{content:'';position:absolute;inset:auto -2rem -2rem auto;width:10rem;height:10rem;background:radial-gradient(circle,rgba(106,191,75,.18),transparent 70%);pointer-events:none}
+.tag-chip{display:inline-flex;align-items:center;gap:.65rem;background:rgba(26,107,60,.08);border:1px solid rgba(26,107,60,.10);padding:.6rem 1rem;border-radius:1rem;color:#134d2c;font-weight:800;font-size:.9rem}
+.list-check li{display:flex;gap:.75rem;align-items:flex-start;color:#6b7280;font-size:.95rem;line-height:1.6}
+.list-check li i{color:#6abf4b;margin-top:.2rem}
+.process-card{background:#fff;border:1px solid rgba(15,59,40,.08);box-shadow:0 12px 28px rgba(14,33,23,.06)}
+.process-num{width:3rem;height:3rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#134d2c,#6abf4b);color:white;font-weight:900}
+.contact-box{background:#fff;border:1px solid rgba(15,59,40,.08);box-shadow:0 16px 34px rgba(14,33,23,.08)}
+.contact-dark{background:linear-gradient(135deg,#123a27,#1b6a3d);color:white;box-shadow:0 18px 38px rgba(14,33,23,.16)}
+@media(max-width:1024px){.service-photo{min-height:20rem}}
+</style>
+</head>
+<body class="bg-white text-gray-800">
+<!-- ════════════════════════════
+     NAVBAR
+════════════════════════════ -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/93 border-b border-gray-100/70" id="navbar">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between py-2">
+<!-- LOGO SVG -->
+<div class="cursor-pointer lf" onclick="navigateTo('home')">
+<svg height="58" viewbox="0 0 500 186" width="155" xmlns="http://www.w3.org/2000/svg">
+<circle cx="52" cy="93" fill="#1a6b3c" r="50"></circle>
+<line stroke="white" stroke-linecap="round" stroke-width="3.5" x1="52" x2="52" y1="115" y2="128"></line>
+<path d="M52 68 C52 68 35 80 35 94 C35 104 43 112 52 112 C52 112 52 90 52 68Z" fill="white"></path>
+<path d="M52 68 C52 68 69 80 69 94 C69 104 61 112 52 112 C52 112 52 90 52 68Z" fill="white" opacity=".85"></path>
+<line stroke="#1a6b3c" stroke-linecap="round" stroke-width="1.8" x1="52" x2="44" y1="68" y2="95"></line>
+<path d="M46 126 C48 128 52 128 56 126" fill="none" stroke="white" stroke-linecap="round" stroke-width="2"></path>
+<path d="M118 62 L118 124 L135 124 L135 86 L154 110 L173 86 L173 124 L190 124 L190 62 L173 62 L154 88 L135 62 Z" fill="#1a6b3c"></path>
+<path d="M204 62 L204 124 L221 124 L221 100 L235 100 L254 124 L274 124 L253 98 C263 93 267 84 267 73 C267 63 259 62 244 62 Z" fill="#1a6b3c"></path>
+<path d="M221 62 L244 62 C252 62 252 85 244 85 L221 85 Z" fill="#1a6b3c"></path>
+<path d="M288 62 C270 62 262 70 262 80 C262 102 300 96 300 108 C300 116 288 118 272 112 L272 126 C280 130 304 132 312 118 C320 104 282 96 282 84 C282 76 294 76 308 80 L308 66 C302 63 295 62 288 62Z" fill="#1a6b3c"></path>
+<ellipse cx="314" cy="72" fill="#6abf4b" rx="19" ry="12" transform="rotate(-22 314 72)"></ellipse>
+<path d="M304 75 C309 67 320 68 322 76" fill="none" stroke="#134d2c" stroke-linecap="round" stroke-width="1.8"></path>
+<text fill="#6abf4b" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="600" letter-spacing=".3" x="118" y="162">Manejo de Residuos Sólidos</text>
+</svg>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="nav-link active" href="#" onclick="navigateTo('home');return false;">Inicio</a>
+<a class="nav-link" href="#" onclick="navigateTo('nosotros');return false;">Nosotros</a>
+<a class="nav-link" href="#" onclick="navigateTo('servicios');return false;">Servicios</a>
+<a class="nav-link" href="#" onclick="navigateTo('contacto');return false;">Contacto</a>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<a class="flex items-center gap-2 text-gf font-semibold text-sm hover:text-gl transition-colors" href="tel:+51972453038">
+<i class="fas fa-phone text-gl text-xs"></i>+51 972 453 038
+                </a>
+<button class="btn-p shine px-5 py-2.5 text-sm" onclick="navigateTo('contacto')">Cotizar</button>
+</div>
+<button class="md:hidden p-2 rounded-xl text-gf hover:bg-gray-100" id="ham" onclick="toggleMenu()">
+<i class="fas fa-bars text-xl" id="hami"></i>
+</button>
+</div>
+</div>
+<div class="md:hidden bg-white border-t border-gray-100" id="mobm">
+<div class="px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-semibold hover:bg-gray-50 hover:text-gf transition-colors" href="#" onclick="navigateTo('home');closeMenu();return false;"><i class="fas fa-home text-gl w-5 text-center"></i>Inicio</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-semibold hover:bg-gray-50 hover:text-gf transition-colors" href="#" onclick="navigateTo('nosotros');closeMenu();return false;"><i class="fas fa-building text-gl w-5 text-center"></i>Nosotros</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-semibold hover:bg-gray-50 hover:text-gf transition-colors" href="#" onclick="navigateTo('servicios');closeMenu();return false;"><i class="fas fa-cogs text-gl w-5 text-center"></i>Servicios</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-semibold hover:bg-gray-50 hover:text-gf transition-colors" href="#" onclick="navigateTo('contacto');closeMenu();return false;"><i class="fas fa-envelope text-gl w-5 text-center"></i>Contacto</a>
+<button class="btn-p w-full py-3 mt-2 text-sm" onclick="navigateTo('contacto');closeMenu();">Solicitar Cotización</button>
+</div>
+</div>
+</nav>
+<div style="height:70px;"></div>
+<!-- ════════════════════════════
+     PAGE: HOME
+════════════════════════════ -->
+<div class="page active" id="page-home">
+<!-- HERO — con foto del camión MRS real de fondo -->
+<section class="relative overflow-hidden flex items-center" id="home-hero" style="min-height:calc(100vh - 70px);">
+<div class="absolute inset-0 z-0">
+<!-- FOTO REAL DEL CAMIÓN MRS -->
+<img alt="Contenedores industriales y gestión ambiental" class="w-full h-full object-cover object-center" id="hero-truck-bg" onerror="this.style.display='none'" src="assets/img_1.webp"/>
+<!-- Fallback Unsplash si no carga -->
+<img alt="Contenedores industriales y gestión ambiental" class="w-full h-full object-cover absolute inset-0 z-0" id="hero-fallback" src="assets/img_1.webp"/>
+<div class="absolute inset-0 z-1" style="background:linear-gradient(135deg,rgba(19,77,44,.95) 0%,rgba(26,107,60,.9) 40%,rgba(106,191,75,.55) 100%);"></div>
+</div>
+<div id="ptc"></div>
+<div class="geo" style="width:480px;height:480px;background:rgba(106,191,75,.07);top:-110px;right:-90px;z-index:1;"></div>
+<div class="geo" style="width:360px;height:360px;background:rgba(26,107,60,.1);bottom:-70px;left:-90px;z-index:1;"></div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="text-white space-y-8" id="hl">
+<div class="inline-flex items-center gap-2 bg-white/12 backdrop-blur-sm border border-white/20 rounded-full px-5 py-2 bglow" id="hb">
+<div class="w-2 h-2 bg-gl rounded-full animate-pulse"></div>
+<span class="text-sm font-semibold text-gl">Operador autorizado en Lima y Cañete</span>
+</div>
+<div id="ht">
+</div>
+<p class="text-lg text-gray-200 leading-relaxed max-w-xl" id="hd">Recogemos, transportamos y gestionamos residuos industriales con trazabilidad, documentación completa y una flota propia lista para responder en Lima Sur y Cañete.</p>
+<!-- Lema del camión -->
+<div class="inline-flex items-center gap-3 bg-white/10 border border-gl/30 rounded-xl px-5 py-3" id="hslogan">
+<i class="fas fa-leaf text-gl text-lg"></i>
+<div>
+<p class="text-white font-black text-sm tracking-wider uppercase">TRAZABILIDAD, SOPORTE Y RESPUESTA RÁPIDA</p>
+<p class="text-gray-400 text-xs">Un solo operador para toda su gestión ambiental</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4" id="hbtns">
+<button class="btn-p shine px-8 py-4 flex items-center justify-center gap-2 group text-base" onclick="navigateTo('servicios')">Solicitar evaluación<i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></button>
+<a class="flex items-center justify-center gap-2 border-2 border-white/60 text-white px-8 py-4 rounded-2xl font-bold hover:bg-white hover:text-gf transition-all text-base" href="https://wa.me/51972453038?text=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n" target="_blank"><i class="fab fa-whatsapp text-xl"></i> Hablar por WhatsApp</a>
+</div>
+<div class="flex flex-wrap gap-5 pt-4 border-t border-white/15" id="hct">
+<a class="flex items-center gap-2 text-gray-300 hover:text-gl transition-colors text-sm" href="tel:+51972453038">
+<div class="w-8 h-8 bg-gl/20 rounded-lg flex items-center justify-center"><i class="fas fa-phone text-gl text-xs"></i></div>+51 972 453 038
+                    </a>
+<a class="flex items-center gap-2 text-gray-300 hover:text-gl transition-colors text-sm" href="tel:+51961707644">
+<div class="w-8 h-8 bg-gl/20 rounded-lg flex items-center justify-center"><i class="fas fa-phone text-gl text-xs"></i></div>+51 961 707 644
+                    </a>
+<a class="flex items-center gap-2 text-gray-300 hover:text-gl transition-colors text-sm" href="mailto:mrsambiental@hotmail.com">
+<div class="w-8 h-8 bg-gl/20 rounded-lg flex items-center justify-center"><i class="fas fa-envelope text-gl text-xs"></i></div>mrsambiental@hotmail.com
+                    </a>
+</div>
+</div>
+<!-- Stats -->
+<div class="hidden lg:grid grid-cols-2 gap-5" id="hst">
+<div class="stc bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-7 text-white text-center">
+<div class="text-5xl font-black text-gl mb-1 ctr" data-target="10">0</div>
+<div class="text-xs font-semibold text-gray-300 uppercase tracking-widest">Años operando<br/>en Lima</div>
+</div>
+<div class="stc bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-7 text-white text-center mt-8">
+<div class="text-5xl font-black text-gl mb-1 ctr" data-target="200">0</div>
+<div class="text-xs font-semibold text-gray-300 uppercase tracking-widest">Empresas<br/>atendidas</div>
+</div>
+<div class="stc bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-7 text-white text-center">
+<div class="text-5xl font-black text-gl mb-1">2</div>
+<div class="text-xs font-semibold text-gray-300 uppercase tracking-widest">Sedes:<br/>Lurín · Asia</div>
+</div>
+<div class="stc bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-7 text-white text-center mt-8">
+<div class="text-5xl font-black text-gl mb-1">100%</div>
+<div class="text-xs font-semibold text-gray-300 uppercase tracking-widest">Con documentación<br/>oficial</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/50 animate-bounce">
+<span class="text-xs tracking-widest uppercase">Scroll</span>
+<i class="fas fa-chevron-down text-gl"></i>
+</div>
+</section>
+<!-- MOBILE STATS -->
+<section class="lg:hidden py-10" id="home-stats-mobile" style="background:#1a6b3c;">
+<div class="grid grid-cols-2 gap-6 max-w-xs mx-auto text-center">
+<div class="text-white"><div class="text-3xl font-black text-gl">+10</div><div class="text-xs text-gray-300 mt-1">Años en Lima</div></div>
+<div class="text-white"><div class="text-3xl font-black text-gl">+200</div><div class="text-xs text-gray-300 mt-1">Empresas</div></div>
+<div class="text-white"><div class="text-3xl font-black text-gl">2</div><div class="text-xs text-gray-300 mt-1">Sedes</div></div>
+<div class="text-white"><div class="text-3xl font-black text-gl">100%</div><div class="text-xs text-gray-300 mt-1">Con documentación</div></div>
+</div>
+</section>
+<!-- ═══════ FLOTA MRS — FOTO REAL DEL CAMIÓN ═══════ -->
+<section class="py-28 bg-white overflow-hidden" id="home-flota">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+<!-- FOTO CAMIÓN REAL -->
+<div class="rev-l">
+<div class="truck-img h-80 lg:h-96" style="position:relative;">
+<!-- AQUÍ VA LA FOTO DEL CAMIÓN MRS QUE NOS DIO -->
+<img alt="Flota propia para recolección y transporte de residuos" class="w-full h-full object-cover" id="truck-photo" src="assets/img_2.webp"/>
+<!-- Overlay con datos del camión -->
+<div class="absolute bottom-0 left-0 right-0 p-5" style="background:linear-gradient(0deg,rgba(19,77,44,.92) 0%,transparent 100%);">
+<p class="text-white font-black text-lg"></p>
+<p class="text-gray-300 text-xs mt-1">Cada servicio se ejecuta con coordinación previa, seguimiento operativo y respaldo documental para que su empresa tenga todo en orden.</p>
+</div>
+</div>
+<!-- Segunda foto: residuos peligrosos -->
+<div class="truck-img h-52 mt-5" style="border-radius:1.2rem;">
+<img alt="Manejo de residuos peligrosos con protocolos de seguridad" class="w-full h-full object-cover" id="res-photo" onerror="this.src='https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=800&amp;q=85&amp;fit=crop'" src="assets/img_3.webp"/>
+<div class="absolute inset-0 flex items-end p-4" style="background:linear-gradient(0deg,rgba(19,77,44,.8) 0%,transparent 60%);position:absolute;top:0;left:0;right:0;bottom:0;border-radius:1.2rem;">
+<span class="text-white text-sm font-bold"><i class="fas fa-biohazard text-gl mr-2"></i>Transporte de residuos sólidos</span>
+</div>
+</div>
+</div>
+<!-- TEXTO FLOTA -->
+<div class="rev-r space-y-7">
+<div>
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Nuestra Flota</span>
+<div class="sdiv mt-2 mb-5"></div>
+<h2 class="text-4xl font-black text-gf leading-tight">
+        Unidades propias,
+        
+        listas para operar
+
+</h2>
+</div>
+<p class="text-gray-600 text-lg leading-relaxed">Contamos con unidades propias, personal capacitado y procesos documentados para atender recolecciones programadas, urgencias y movimientos internos con control total.</p>
+<p class="text-gray-500 leading-relaxed">Cada servicio se ejecuta con coordinación previa, seguimiento operativo y respaldo documental para que su empresa tenga todo en orden.</p>
+<div class="p-5 rounded-2xl border-2 border-gl/30" style="background:rgba(106,191,75,.06);">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);">
+<i class="fas fa-id-card text-white"></i>
+</div>
+<div>
+<p class="text-gl font-bold text-sm mt-0.5">Operador autorizado y trazable</p>
+<p class="text-gray-400 text-xs mt-1">Empresa operadora de residuos con enfoque industrial, cobertura en Lima Sur y Cañete, y documentación lista para auditorías.</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-gray-50 rounded-2xl text-center group hover:bg-gf/5 transition-colors cursor-default">
+<i class="fas fa-truck text-2xl text-gf mb-2 group-hover:scale-110 transition-transform inline-block"></i>
+<p class="text-xs font-bold text-gf">Unidades operativas y personal técnico</p>
+<p class="text-xs text-gray-400 mt-1">Unidades habilitadas MTC</p>
+</div>
+<div class="p-4 bg-gray-50 rounded-2xl text-center group hover:bg-gf/5 transition-colors cursor-default">
+<i class="fas fa-biohazard text-2xl text-gf mb-2 group-hover:scale-110 transition-transform inline-block"></i>
+<p class="text-xs font-bold text-gf">Manejo seguro de residuos especiales</p>
+<p class="text-xs text-gray-400 mt-1">Autorización completa</p>
+</div>
+<div class="p-4 bg-gray-50 rounded-2xl text-center group hover:bg-gf/5 transition-colors cursor-default">
+<i class="fas fa-map-marked-alt text-2xl text-gf mb-2 group-hover:scale-110 transition-transform inline-block"></i>
+<p class="text-xs font-bold text-gf">Cobertura Lurín · Asia · Cañete</p>
+<p class="text-xs text-gray-400 mt-1">Lurín · Asia · Cañete</p>
+</div>
+<div class="p-4 bg-gray-50 rounded-2xl text-center group hover:bg-gf/5 transition-colors cursor-default">
+<i class="fas fa-clock text-2xl text-gf mb-2 group-hover:scale-110 transition-transform inline-block"></i>
+<p class="text-xs font-bold text-gf">Atención ágil y coordinación directa</p>
+<p class="text-xs text-gray-400 mt-1">Emergencias 24 horas</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════ QUIÉNES SOMOS ═══════ -->
+<section class="py-28 bg-gray-50 overflow-hidden" id="home-nosotros">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-24 items-center">
+<!-- IMAGEN GRID -->
+<div class="rev-l">
+<div class="nos-wrapper">
+<div class="nos-main">
+<img alt="Equipo técnico y gestión ambiental" src="assets/img_4.webp"/>
+</div>
+<div class="nos-top"><img alt="Seguridad y control en residuos peligrosos" src="assets/img_3.webp"/></div>
+<div class="nos-bot">
+<img alt="Procesos de valorización y reciclaje" src="assets/img_5.webp"/>
+</div>
+<div class="nos-badge1">
+<p class="text-2xl font-black text-gl leading-none">+10</p>
+<p class="text-xs text-gray-300 mt-0.5">años acompañando a la industria</p>
+</div>
+<div class="nos-badge2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);">
+<i class="fas fa-award text-white text-sm"></i>
+</div>
+<div>
+<p class="text-xs text-gray-400">Cobertura operativa</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TEXTO -->
+<div class="rev-r space-y-7">
+<div>
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Quiénes somos</span>
+<div class="sdiv mt-2 mb-5"></div>
+<h2 class="text-4xl font-black text-gf leading-tight">
+        Más de 10 años
+        
+        acompañando a
+
+</h2>
+</div>
+<p class="text-gray-600 text-lg leading-relaxed">Somos un aliado operativo para empresas que necesitan un servicio serio, ágil y bien documentado. Atendemos desde Lurín y Asia-Cañete con un equipo que entiende la urgencia, la normativa y la continuidad de su operación.</p>
+<p class="text-gray-500 leading-relaxed">Integramos transporte, valorización, destrucción notarial, residuos peligrosos y saneamiento ambiental bajo un mismo estándar de seguridad y respuesta.</p>
+<div class="space-y-3 pt-2">
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-white hover:bg-gf/5 transition-colors shadow-sm">
+<div class="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);">
+<i class="fas fa-file-alt text-white text-sm"></i>
+</div>
+<div>
+<p class="font-bold text-gf text-sm">Documentación lista desde el primer servicio</p>
+<p class="text-gray-400 text-sm mt-0.5">Manifiestos, certificados y reportes listos para control interno y auditorías.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-white hover:bg-gf/5 transition-colors shadow-sm">
+<div class="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);">
+<i class="fas fa-truck text-white text-sm"></i>
+</div>
+<div>
+<p class="font-bold text-gf text-sm">Equipo y flota propios</p>
+<p class="text-gray-400 text-sm mt-0.5">Controlamos tiempos, seguimiento y ejecución sin tercerizar la operación.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-white hover:bg-gf/5 transition-colors shadow-sm">
+<div class="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);">
+<i class="fas fa-headset text-white text-sm"></i>
+</div>
+<div>
+<p class="font-bold text-gf text-sm">Un punto de contacto, respuesta clara</p>
+<p class="text-gray-400 text-sm mt-0.5">Coordinación directa por teléfono o WhatsApp, sin demoras innecesarias.</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 pt-3">
+<div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+<p class="text-2xl font-black text-gf">+10</p>
+<p class="text-xs text-gray-400 mt-1">años operando</p>
+</div>
+<div class="text-center p-4 rounded-2xl" style="background:linear-gradient(135deg,#1a6b3c,#228b50);">
+<p class="text-2xl font-black text-gl">+200</p>
+<p class="text-xs text-gray-300 mt-1">empresas atendidas</p>
+</div>
+<div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+<p class="text-2xl font-black text-gf">2</p>
+<p class="text-xs text-gray-400 mt-1">sedes operativas</p>
+</div>
+</div>
+<button class="btn-p px-8 py-3.5 inline-flex items-center gap-2 text-base" onclick="navigateTo('nosotros')">
+                    Leer más sobre MRS <i class="fas fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════ NUESTRAS SEDES ═══════ -->
+<section class="py-24 bg-white overflow-hidden" id="home-sedes">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 rev">
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Dónde estamos</span>
+<div class="sdiv mx-auto mt-2 mb-5"></div>
+<h2 class="text-4xl font-black text-gf">
+        Dos sedes para atenderle
+
+</h2>
+<p class="text-gray-400 mt-4 max-w-2xl mx-auto">Con presencia en Lima Sur y en Cañete, cubrimos un radio de operación más amplio con menores tiempos de respuesta.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-8">
+<!-- SEDE 1: LURÍN -->
+<div class="sede-card bg-gray-50 rounded-3xl overflow-hidden rev d1">
+<div class="h-56 overflow-hidden">
+<img alt="Sede principal y operación en Lurín" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" src="assets/img_2.webp"/>
+</div>
+<div class="p-7">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);">
+<i class="fas fa-map-marker-alt text-white text-lg"></i>
+</div>
+<div>
+<p class="font-black text-gf text-lg">Sede Principal</p>
+<p class="text-gl text-sm font-semibold">Lurín — Lima</p>
+</div>
+</div>
+<p class="text-gray-600 leading-relaxed mb-4">
+<strong class="text-gf">Antigua Panamericana Sur KM 35</strong><br/>
+                        Lt 06 — Ladrillera San Pedro, Lurín, Lima
+                    </p>
+<div class="flex flex-wrap gap-2 mb-5">
+<span class="bg-gf/10 text-gf text-xs font-bold px-3 py-1.5 rounded-full">Lima Metropolitana</span>
+<span class="bg-gf/10 text-gf text-xs font-bold px-3 py-1.5 rounded-full">Lima Sur</span>
+<span class="bg-gf/10 text-gf text-xs font-bold px-3 py-1.5 rounded-full">Callao</span>
+</div>
+<div class="space-y-2 text-sm text-gray-500">
+<div class="flex items-center gap-2"><i class="fas fa-clock text-gl w-4"></i>Lun–Vie 8am–6pm · Sáb 8am–1pm</div>
+<div class="flex items-center gap-2"><i class="fas fa-phone text-gl w-4"></i>+51 972 453 038 / +51 961 707 644</div>
+<div class="flex items-center gap-2"><i class="fas fa-envelope text-gl w-4"></i>mrsambiental@hotmail.com</div>
+</div>
+</div>
+</div>
+<!-- SEDE 2: ASIA - CAÑETE -->
+<div class="sede-card bg-gray-50 rounded-3xl overflow-hidden rev d2">
+<div class="h-56 overflow-hidden">
+<img alt="Planta Sur y cobertura en Asia Cañete" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" src="assets/img_1.webp"/>
+</div>
+<div class="p-7">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#228b50,#6abf4b);">
+<i class="fas fa-map-marker-alt text-white text-lg"></i>
+</div>
+<div>
+<p class="font-black text-gf text-lg">Planta Sur</p>
+<p class="text-gl text-sm font-semibold">Asia — Cañete</p>
+</div>
+</div>
+<p class="text-gray-600 leading-relaxed mb-4">
+<strong class="text-gf">MZ K LT 5 Anexo La Joya</strong><br/>
+<span class="text-gray-400 text-sm">(Antes MZ K LT 4)</span><br/>
+                        Asia — Cañete, Lima
+                    </p>
+<div class="flex flex-wrap gap-2 mb-5">
+<span class="bg-gl/15 text-gfd text-xs font-bold px-3 py-1.5 rounded-full">Asia</span>
+<span class="bg-gl/15 text-gfd text-xs font-bold px-3 py-1.5 rounded-full">Cañete</span>
+<span class="bg-gl/15 text-gfd text-xs font-bold px-3 py-1.5 rounded-full">Lima Sur</span>
+</div>
+<div class="space-y-2 text-sm text-gray-500">
+<div class="flex items-center gap-2"><i class="fas fa-clock text-gl w-4"></i>Coordinación previa recomendada</div>
+<div class="flex items-center gap-2"><i class="fas fa-phone text-gl w-4"></i>+51 933 980 286</div>
+<div class="flex items-center gap-2"><i class="fas fa-envelope text-gl w-4"></i>mrsambiental@hotmail.com</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SERVICIOS PREVIEW -->
+<section class="py-28 bg-gray-50 overflow-hidden" id="home-servicios">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 rev">
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Lo que hacemos</span>
+<div class="sdiv mx-auto mt-2 mb-5"></div>
+<h2 class="text-4xl font-black text-gf">Servicios</h2>
+<p class="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">Diseñamos soluciones ambientales para empresas que necesitan cumplir, moverse rápido y mantener su documentación en regla.</p>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+<div class="sc bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer rev d1" onclick="navigateTo('servicios')">
+<div class="ci h-52 overflow-hidden"><img alt="Gestión integral de residuos" class="w-full h-full object-cover" src="assets/img_2.webp"/></div>
+<div class="p-6 space-y-3">
+<div class="si w-12 h-12 bg-gf/10 rounded-xl flex items-center justify-center"><i class="fas fa-recycle text-gf text-xl"></i></div>
+<h3 class="text-lg font-extrabold text-gf">Gestión Integral de Residuos</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Recolección, transporte y manejo responsable de residuos con control operativo y soporte documental.</p>
+<span class="text-gl font-bold text-sm flex items-center gap-1">Ver detalle <i class="fas fa-arrow-right text-xs"></i></span>
+</div>
+</div>
+<div class="sc bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer rev d2" onclick="navigateTo('servicios')">
+<div class="ci h-52 overflow-hidden"><img alt="Comercialización de residuos" class="w-full h-full object-cover" src="assets/img_5.webp"/></div>
+<div class="p-6 space-y-3">
+<div class="si w-12 h-12 bg-gf/10 rounded-xl flex items-center justify-center"><i class="fas fa-exchange-alt text-gf text-xl"></i></div>
+<h3 class="text-lg font-extrabold text-gf">Comercialización de Residuos</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Valorizamos cartón, plástico y metal para que sus residuos aprovechables vuelvan a la cadena productiva.</p>
+<span class="text-gl font-bold text-sm flex items-center gap-1">Ver detalle <i class="fas fa-arrow-right text-xs"></i></span>
+</div>
+</div>
+<div class="sc bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer rev d3" onclick="navigateTo('servicios')">
+<div class="ci h-52 overflow-hidden"><img alt="Destrucción notarial" class="w-full h-full object-cover" src="assets/img_6.webp"/></div>
+<div class="p-6 space-y-3">
+<div class="si w-12 h-12 bg-gf/10 rounded-xl flex items-center justify-center"><i class="fas fa-stamp text-gf text-xl"></i></div>
+<h3 class="text-lg font-extrabold text-gf">Destrucción Notarial</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Baja de productos, material sensible y mercadería vencida con acta y respaldo formal.</p>
+<span class="text-gl font-bold text-sm flex items-center gap-1">Ver detalle <i class="fas fa-arrow-right text-xs"></i></span>
+</div>
+</div>
+<div class="sc bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer rev d4" onclick="navigateTo('servicios')">
+<div class="ci h-52 overflow-hidden"><img alt="Espacios confinados" class="w-full h-full object-cover" src="assets/img_7.webp"/></div>
+<div class="p-6 space-y-3">
+<div class="si w-12 h-12 bg-gf/10 rounded-xl flex items-center justify-center"><i class="fas fa-hard-hat text-gf text-xl"></i></div>
+<h3 class="text-lg font-extrabold text-gf">Espacios Confinados</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Intervenciones con protocolos de seguridad para cisternas, pozas, tanques y ductos.</p>
+<span class="text-gl font-bold text-sm flex items-center gap-1">Ver detalle <i class="fas fa-arrow-right text-xs"></i></span>
+</div>
+</div>
+<div class="sc bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer rev d5" onclick="navigateTo('servicios')">
+<div class="ci h-52 overflow-hidden"><img alt="Residuos peligrosos" class="w-full h-full object-cover" src="assets/img_3.webp"/></div>
+<div class="p-6 space-y-3">
+<div class="si w-12 h-12 bg-gf/10 rounded-xl flex items-center justify-center"><i class="fas fa-spray-can text-gf text-xl"></i></div>
+<h3 class="text-lg font-extrabold text-gf">Residuos Peligrosos</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Manejo y traslado de residuos peligrosos industriales con trazabilidad, control y seguridad.</p>
+<span class="text-gl font-bold text-sm flex items-center gap-1">Ver detalle <i class="fas fa-arrow-right text-xs"></i></span>
+</div>
+</div>
+<div class="sc bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer rev d6" onclick="navigateTo('contacto')">
+</div>
+</div>
+<div class="text-center mt-14 rev">
+<button class="btn-o px-12 py-4 text-base" onclick="navigateTo('servicios')">Ver todos los servicios con detalle</button>
+</div>
+</div>
+</section>
+<!-- MARQUEE -->
+<section class="py-14 overflow-hidden" id="home-sectores" style="background:#1a6b3c;">
+<p class="text-center text-white/40 text-xs font-semibold tracking-widest uppercase mb-7">Sectores a los que servimos</p>
+<div class="mqw">
+<div class="mqt">
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap tracking-wide hover:text-white transition-colors cursor-default">Manufactura</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap tracking-wide hover:text-white transition-colors cursor-default">Industria Química</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap tracking-wide hover:text-white transition-colors cursor-default">Farmacéutica</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap tracking-wide hover:text-white transition-colors cursor-default">Logística</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap tracking-wide hover:text-white transition-colors cursor-default">Construcción</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap tracking-wide hover:text-white transition-colors cursor-default">Alimentos</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap tracking-wide hover:text-white transition-colors cursor-default">Retail</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap cursor-default">Manufactura</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap cursor-default">Industria Química</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap cursor-default">Farmacéutica</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap cursor-default">Logística</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap cursor-default">Construcción</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap cursor-default">Alimentos</span>
+<span class="text-gl font-black text-xl">·</span>
+<span class="text-white/50 font-extrabold text-xl whitespace-nowrap cursor-default">Retail</span>
+<span class="text-gl font-black text-xl">·</span>
+</div>
+</div>
+</section>
+<!-- MAPA PREVIEW HOME -->
+<!-- CTA -->
+<section class="py-28 overflow-hidden relative" id="home-contacto-cta" style="background:linear-gradient(135deg,#134d2c 0%,#1a6b3c 55%,#228b50 100%);">
+<div class="geo" style="width:400px;height:400px;background:rgba(106,191,75,.06);top:-100px;left:-80px;z-index:0;"></div>
+<div class="geo" style="width:300px;height:300px;background:rgba(255,255,255,.04);bottom:-60px;right:-60px;z-index:0;"></div>
+<div class="max-w-4xl mx-auto px-4 text-center relative z-10 rev">
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Hablemos sin compromiso</span>
+<div class="sdiv mx-auto mt-2 mb-6" style="background:linear-gradient(90deg,#6abf4b,#84d15f);"></div>
+<h2 class="text-4xl font-black text-white mb-5">Cuéntenos qué residuos genera<br/>y le decimos cómo ayudarle</h2>
+<p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">Atendemos Lima Metropolitana y Cañete. Llámenos, escríbanos o complete el formulario — respondemos el mismo día hábil.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-gl hover:bg-gld text-white px-10 py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition-all hover:-translate-y-1 hover:shadow-2xl" onclick="navigateTo('contacto')">
+<i class="fas fa-paper-plane"></i> Enviar consulta
+            </button>
+<a class="border-2 border-white/40 text-white px-10 py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2 hover:bg-white hover:text-gf transition-all" href="https://wa.me/51972453038?text=Hola%%2C%20quisiera%20una%20cotizaci%C3%B3n" target="_blank">
+<i class="fab fa-whatsapp text-xl"></i> WhatsApp: +51 972 453 038
+            </a>
+</div>
+</div>
+</section>
+</div><!-- /home -->
+<!-- ════════════════════════════
+     PAGE: NOSOTROS
+════════════════════════════ -->
+<div class="page" id="page-nosotros">
+<section class="relative py-28 overflow-hidden">
+<div class="absolute inset-0"><img alt="Equipo de MRS" class="w-full h-full object-cover" src="assets/img_4.webp"/></div>
+<div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(10,38,26,.82) 0%,rgba(12,52,34,.68) 40%,rgba(13,61,40,.62) 100%);"></div>
+<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+<div class="page-hero-card inline-flex items-center gap-3 px-5 py-2 rounded-full mb-6"><i class="fas fa-users text-gl"></i><span class="text-sm font-bold tracking-widest uppercase">Nosotros</span></div>
+<h1 class="text-5xl xl:text-6xl font-black leading-tight">Un equipo que responde<br/><span class="hgrad">rápido, claro y en regla</span></h1>
+<p class="mt-6 text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">MRS acompaña a empresas de Lima Sur y Cañete con gestión ambiental integral, soporte documental y una atención directa que evita retrasos y terceros innecesarios.</p>
+<div class="crumb mt-8 justify-center">Inicio <i class="fas fa-angle-right text-xs"></i> <span>Nosotros</span></div>
+</div>
+</section>
+
+<section class="py-24 bg-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="rev-l space-y-5">
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-2 rounded-[2rem] overflow-hidden shadow-2xl h-80"><img alt="Cobertura operativa MRS" class="w-full h-full object-cover" src="assets/img_1.webp"/></div>
+<div class="rounded-[1.5rem] overflow-hidden h-52"><img alt="Operación segura" class="w-full h-full object-cover" src="assets/img_3.webp"/></div>
+<div class="rounded-[1.5rem] overflow-hidden h-52"><img alt="Valorización" class="w-full h-full object-cover" src="assets/img_5.webp"/></div>
+</div>
+<div class="info-card rounded-3xl p-6">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-id-card text-white text-xl"></i></div>
+<div>
+<p class="text-gl font-black text-xl">Operador autorizado</p>
+<p class="text-gray-500 text-sm mt-1">Registro vigente para atender residuos industriales, valorizables y servicios ambientales con respaldo documental.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="rev-r space-y-7">
+<div>
+<span class="text-gl font-bold text-sm tracking-widest uppercase">La empresa</span>
+<div class="sdiv mt-2 mb-5"></div>
+<h2 class="text-4xl font-black text-gf leading-tight">Nacimos en Lurín,<br/>crecimos con nuestros clientes<br/><span class="hgrad">y hoy respondemos desde dos sedes</span></h2>
+</div>
+<p class="text-gray-600 text-lg leading-relaxed">Empezamos atendiendo operaciones del corredor industrial de Lima Sur y fuimos creciendo a partir de una necesidad muy concreta: que las empresas tengan un proveedor que sí llegue, sí responda y sí entregue la documentación completa.</p>
+<p class="text-gray-500 leading-relaxed">Hoy operamos desde Lurín y Asia-Cañete con un enfoque simple: resolver rápido, cumplir la normativa y mantener una coordinación directa con cada cliente.</p>
+<div class="grid grid-cols-3 gap-4">
+<div class="stat-pill rounded-2xl p-4 text-center"><p class="text-3xl font-black">+10</p><p class="text-xs text-white/75 mt-1">años operando</p></div>
+<div class="stat-lite rounded-2xl p-4 text-center"><p class="text-3xl font-black text-gf">+200</p><p class="text-xs text-gray-400 mt-1">empresas atendidas</p></div>
+<div class="stat-lite rounded-2xl p-4 text-center"><p class="text-3xl font-black text-gf">2</p><p class="text-xs text-gray-400 mt-1">sedes operativas</p></div>
+</div>
+<div class="space-y-6 pt-2">
+<div class="tl-item"><div class="tl-dot">09</div><p class="font-bold text-gf">2009 — Arrancamos operaciones</p><p class="text-gray-400 text-sm mt-1">Primeras recolecciones para industrias de Lurín y Villa El Salvador.</p></div>
+<div class="tl-item"><div class="tl-dot">15</div><p class="font-bold text-gf">2015 — Ampliamos servicios</p><p class="text-gray-400 text-sm mt-1">Incorporamos destrucción notarial, saneamiento ambiental y limpieza especializada.</p></div>
+<div class="tl-item"><div class="tl-dot">19</div><p class="font-bold text-gf">2019 — Segunda sede en Asia</p><p class="text-gray-400 text-sm mt-1">Mejoramos cobertura para atender con mayor rapidez Cañete y alrededores.</p></div>
+<div class="tl-item"><div class="tl-dot">24</div><p class="font-bold text-gf">2024 — Consolidación operativa</p><p class="text-gray-400 text-sm mt-1">Más orden, más documentación y una respuesta más ágil para cada cliente.</p></div>
+</div>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-8 mt-20">
+<div class="soft-card rounded-3xl p-8 rev d1">
+<div class="w-14 h-14 mb-5 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-bullseye text-white text-2xl"></i></div>
+<h3 class="text-xl font-extrabold text-gf mb-3">Nuestro propósito</h3>
+<p class="text-gray-500 text-sm leading-relaxed">Ayudar a que cada empresa cumpla con su gestión ambiental sin fricciones, con acompañamiento claro y documentación lista para cada movimiento.</p>
+</div>
+<div class="rounded-3xl p-8 text-white rev d2" style="background:linear-gradient(135deg,#134d2c,#1a6b3c);box-shadow:0 22px 48px rgba(14,33,23,.16);">
+<div class="w-14 h-14 mb-5 rounded-2xl bg-gl/20 flex items-center justify-center border border-gl/30"><i class="fas fa-eye text-gl text-2xl"></i></div>
+<h3 class="text-xl font-extrabold text-gl mb-3">Nuestra visión</h3>
+<p class="text-gray-200 text-sm leading-relaxed">Ser el aliado ambiental preferido en Lima Sur y la costa sur, reconocido por respuesta rápida, criterio operativo y cumplimiento real.</p>
+</div>
+<div class="soft-card rounded-3xl p-8 rev d3">
+<div class="w-14 h-14 mb-5 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-handshake text-white text-2xl"></i></div>
+<h3 class="text-xl font-extrabold text-gf mb-3">Cómo trabajamos</h3>
+<ul class="text-gray-500 text-sm space-y-2">
+<li class="flex items-center gap-2"><i class="fas fa-check text-gl text-xs"></i>Coordinación directa, sin intermediarios</li>
+<li class="flex items-center gap-2"><i class="fas fa-check text-gl text-xs"></i>Personal técnico y flota propia</li>
+<li class="flex items-center gap-2"><i class="fas fa-check text-gl text-xs"></i>Documentación y trazabilidad</li>
+<li class="flex items-center gap-2"><i class="fas fa-check text-gl text-xs"></i>Respuesta rápida ante urgencias</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-20 bg-gray-50 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-14 items-center">
+<div class="rev-l rounded-[2rem] overflow-hidden shadow-2xl h-[32rem]"><img alt="Atención directa MRS" class="w-full h-full object-cover" src="assets/img_6.webp"/></div>
+<div class="rev-r space-y-7">
+<div>
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Atención directa</span>
+<div class="sdiv mt-2 mb-5"></div>
+<h2 class="text-4xl font-black text-gf leading-tight">Aquí no termina en un call center.<br/><span class="hgrad">Le responde una persona que entiende la operación</span></h2>
+</div>
+<p class="text-gray-600 text-lg leading-relaxed">Si necesita una evaluación, una visita o una cotización, hablamos claro desde el primer contacto. Nuestra atención es práctica, rápida y enfocada en resolver.</p>
+<div class="grid sm:grid-cols-2 gap-4">
+<a class="contact-box rounded-2xl p-5 flex items-start gap-4" href="tel:+51972453038"><div class="w-12 h-12 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-phone text-white"></i></div><div><p class="font-bold text-gf">Teléfono principal</p><p class="text-gray-400 text-sm mt-1">+51 972 453 038</p></div></a>
+<a class="contact-box rounded-2xl p-5 flex items-start gap-4" href="mailto:mrsambiental@hotmail.com"><div class="w-12 h-12 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-envelope text-white"></i></div><div><p class="font-bold text-gf">Correo</p><p class="text-gray-400 text-sm mt-1">mrsambiental@hotmail.com</p></div></a>
+<a class="contact-box rounded-2xl p-5 flex items-start gap-4" href="tel:+51961707644"><div class="w-12 h-12 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-phone-alt text-white"></i></div><div><p class="font-bold text-gf">Línea adicional</p><p class="text-gray-400 text-sm mt-1">+51 961 707 644</p></div></a>
+<a class="contact-dark rounded-2xl p-5 flex items-start gap-4" href="https://wa.me/51972453038" target="_blank"><div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center"><i class="fab fa-whatsapp text-white text-xl"></i></div><div><p class="font-bold text-white">WhatsApp directo</p><p class="text-gray-200 text-sm mt-1">Cotizaciones y consultas sin rodeos</p></div></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-20 bg-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-14 rev">
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Respaldo documental</span>
+<div class="sdiv mx-auto mt-2 mb-5"></div>
+<h2 class="text-4xl font-black text-gf">Todo en regla, listo para mostrar</h2>
+<p class="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">Trabajamos con documentación y autorizaciones que respaldan cada servicio y facilitan su control interno.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="soft-card rounded-3xl p-8 text-center"><div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-file-shield text-white text-2xl"></i></div><p class="text-sm tracking-widest font-bold text-gl uppercase">EO-RS</p><h3 class="text-xl font-extrabold text-gf mt-2">Operador autorizado</h3><p class="text-gray-500 text-sm mt-3">Soporte para recolección y transporte de residuos con documentación operativa.</p></div>
+<div class="soft-card rounded-3xl p-8 text-center"><div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-recycle text-white text-2xl"></i></div><p class="text-sm tracking-widest font-bold text-gl uppercase">EC-RS</p><h3 class="text-xl font-extrabold text-gf mt-2">Valorización y comercialización</h3><p class="text-gray-500 text-sm mt-3">Procesos claros para materiales aprovechables, certificados y trazabilidad de transferencia.</p></div>
+<div class="soft-card rounded-3xl p-8 text-center"><div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-clipboard-check text-white text-2xl"></i></div><p class="text-sm tracking-widest font-bold text-gl uppercase">Protocolos</p><h3 class="text-xl font-extrabold text-gf mt-2">Reportes y certificados</h3><p class="text-gray-500 text-sm mt-3">Manifiestos, certificados y reportes para auditorías, control y cierre documental.</p></div>
+</div>
+</div>
+</section>
+</div><!-- /nosotros -->
+<!-- ════════════════════════════
+     PAGE: SERVICIOS
+════════════════════════════ -->
+<div class="page" id="page-servicios">
+<section class="relative py-28 overflow-hidden">
+<div class="absolute inset-0"><img alt="Servicios ambientales MRS" class="w-full h-full object-cover" src="assets/img_5.webp"/></div>
+<div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(10,38,26,.86) 0%,rgba(12,52,34,.72) 40%,rgba(13,61,40,.66) 100%);"></div>
+<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+<div class="page-hero-card inline-flex items-center gap-3 px-5 py-2 rounded-full mb-6"><i class="fas fa-briefcase text-gl"></i><span class="text-sm font-bold tracking-widest uppercase">Servicios</span></div>
+<h1 class="text-5xl xl:text-6xl font-black leading-tight">Soluciones ambientales<br/><span class="hgrad">pensadas para la operación real</span></h1>
+<p class="mt-6 text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">Desde la recolección y valorización hasta la destrucción notarial y el saneamiento, cubrimos lo que su empresa necesita para trabajar tranquila y en regla.</p>
+<div class="crumb mt-8 justify-center">Inicio <i class="fas fa-angle-right text-xs"></i> <span>Servicios</span></div>
+</div>
+</section>
+<section class="py-24 bg-white overflow-hidden"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-20 items-center"><div class="service-photo rev-l"><img alt="Gestión Integral de" src="assets/img_2.webp"/></div>
+<div class="rev-r space-y-6 service-shell">
+<div class="tag-chip"><div class="w-10 h-10 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-recycle text-white"></i></div><span>Servicio 01</span></div>
+<h2 class="text-4xl font-black text-gf leading-tight">Gestión Integral de<br/><span class="hgrad">Residuos Sólidos</span></h2>
+<p class="text-gray-500 leading-relaxed text-lg">Nos encargamos del flujo completo: retiro, traslado y gestión responsable del residuo con trazabilidad y documentación desde el primer movimiento.</p>
+<ul class="list-check space-y-3"><li><i class="fas fa-check-circle"></i><span>Recojo programado o según necesidad operativa</span></li><li><i class="fas fa-check-circle"></i><span>Clasificación y acondicionamiento de residuos en planta</span></li><li><i class="fas fa-check-circle"></i><span>Flota propia y personal técnico para el traslado</span></li><li><i class="fas fa-check-circle"></i><span>Manifiesto, certificado y respaldo para su archivo</span></li></ul>
+<a class="btn-p px-8 py-4 inline-flex items-center gap-2 text-base" href="https://wa.me/51972453038?text=Hola%2C%20quiero%20cotizar%20Gestión%20Integral%20de" target="_blank">Pedir cotización<i class="fas fa-arrow-right"></i></a>
+</div>
+</div></div></section><section class="py-24 bg-gray-50 overflow-hidden"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-20 items-center">
+<div class="rev-l space-y-6 service-shell">
+<div class="tag-chip"><div class="w-10 h-10 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-exchange-alt text-white"></i></div><span>Servicio 02</span></div>
+<h2 class="text-4xl font-black text-gf leading-tight">Comercialización de<br/><span class="hgrad">Residuos Aprovechables</span></h2>
+<p class="text-gray-500 leading-relaxed text-lg">Convertimos materiales valorizables en una oportunidad operativa y económica, con pesaje, liquidación y documentación clara.</p>
+<ul class="list-check space-y-3"><li><i class="fas fa-check-circle"></i><span>Cartón, papel, plásticos, metales y otros aprovechables</span></li><li><i class="fas fa-check-circle"></i><span>Clasificación y valorización según tipo de material</span></li><li><i class="fas fa-check-circle"></i><span>Certificado de transferencia y control documentado</span></li><li><i class="fas fa-check-circle"></i><span>Mejor orden en almacenes y reducción de costos</span></li></ul>
+<a class="btn-p px-8 py-4 inline-flex items-center gap-2 text-base" href="https://wa.me/51972453038?text=Hola%2C%20quiero%20cotizar%20Comercialización%20de" target="_blank">Pedir cotización<i class="fas fa-arrow-right"></i></a>
+</div>
+<div class="service-photo rev-r"><img alt="Comercialización de" src="assets/img_5.webp"/></div></div></div></section><section class="py-24 bg-white overflow-hidden"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-20 items-center"><div class="service-photo rev-l"><img alt="Destrucción" src="assets/img_6.webp"/></div>
+<div class="rev-r space-y-6 service-shell">
+<div class="tag-chip"><div class="w-10 h-10 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-stamp text-white"></i></div><span>Servicio 03</span></div>
+<h2 class="text-4xl font-black text-gf leading-tight">Destrucción<br/><span class="hgrad">Notarial</span></h2>
+<p class="text-gray-500 leading-relaxed text-lg">Coordinamos la destrucción de productos, materiales sensibles y mercadería para baja con respaldo formal y orden operativo.</p>
+<ul class="list-check space-y-3"><li><i class="fas fa-check-circle"></i><span>Mercadería vencida, obsoleta o inmovilizada</span></li><li><i class="fas fa-check-circle"></i><span>Presencia y coordinación notarial cuando aplica</span></li><li><i class="fas fa-check-circle"></i><span>Acta, informe y evidencias del proceso</span></li><li><i class="fas fa-check-circle"></i><span>Soporte para requerimientos internos y tributarios</span></li></ul>
+<a class="btn-p px-8 py-4 inline-flex items-center gap-2 text-base" href="https://wa.me/51972453038?text=Hola%2C%20quiero%20cotizar%20Destrucción" target="_blank">Pedir cotización<i class="fas fa-arrow-right"></i></a>
+</div>
+</div></div></section><section class="py-24 bg-gray-50 overflow-hidden"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-20 items-center">
+<div class="rev-l space-y-6 service-shell">
+<div class="tag-chip"><div class="w-10 h-10 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-hard-hat text-white"></i></div><span>Servicio 04</span></div>
+<h2 class="text-4xl font-black text-gf leading-tight">Limpieza de<br/><span class="hgrad">Espacios Confinados</span></h2>
+<p class="text-gray-500 leading-relaxed text-lg">Intervenimos cisternas, tanques, pozas y ductos con protocolos de seguridad, personal equipado y planificación técnica.</p>
+<ul class="list-check space-y-3"><li><i class="fas fa-check-circle"></i><span>Evaluación del espacio y medidas de seguridad</span></li><li><i class="fas fa-check-circle"></i><span>Personal con EPP y procedimientos controlados</span></li><li><i class="fas fa-check-circle"></i><span>Atención de cisternas, tanques, pozas y canaletas</span></li><li><i class="fas fa-check-circle"></i><span>Coordinación rápida para trabajos programados o urgentes</span></li></ul>
+<a class="btn-p px-8 py-4 inline-flex items-center gap-2 text-base" href="https://wa.me/51972453038?text=Hola%2C%20quiero%20cotizar%20Limpieza%20de" target="_blank">Pedir cotización<i class="fas fa-arrow-right"></i></a>
+</div>
+<div class="service-photo rev-r"><img alt="Limpieza de" src="assets/img_7.webp"/></div></div></div></section><section class="py-24 bg-white overflow-hidden"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-20 items-center"><div class="service-photo rev-l"><img alt="Manejo de" src="assets/img_3.webp"/></div>
+<div class="rev-r space-y-6 service-shell">
+<div class="tag-chip"><div class="w-10 h-10 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-biohazard text-white"></i></div><span>Servicio 05</span></div>
+<h2 class="text-4xl font-black text-gf leading-tight">Manejo de<br/><span class="hgrad">Residuos Peligrosos</span></h2>
+<p class="text-gray-500 leading-relaxed text-lg">Atendemos residuos especiales con medidas de seguridad, trazabilidad y control documental para proteger su operación y cumplir la normativa.</p>
+<ul class="list-check space-y-3"><li><i class="fas fa-check-circle"></i><span>Residuos químicos, industriales y biocontaminados</span></li><li><i class="fas fa-check-circle"></i><span>Acopio, retiro y traslado bajo protocolos de seguridad</span></li><li><i class="fas fa-check-circle"></i><span>Trazabilidad y soporte documental del servicio</span></li><li><i class="fas fa-check-circle"></i><span>Atención directa para coordinaciones especiales</span></li></ul>
+<a class="btn-p px-8 py-4 inline-flex items-center gap-2 text-base" href="https://wa.me/51972453038?text=Hola%2C%20quiero%20cotizar%20Manejo%20de" target="_blank">Pedir cotización<i class="fas fa-arrow-right"></i></a>
+</div>
+</div></div></section><section class="py-24 bg-gray-50 overflow-hidden"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-20 items-center">
+<div class="rev-l space-y-6 service-shell">
+<div class="tag-chip"><div class="w-10 h-10 rounded-xl bg-gf flex items-center justify-center"><i class="fas fa-spray-can text-white"></i></div><span>Servicio 06</span></div>
+<h2 class="text-4xl font-black text-gf leading-tight">Saneamiento<br/><span class="hgrad">Ambiental</span></h2>
+<p class="text-gray-500 leading-relaxed text-lg">Fumigación, desinfección y control sanitario en plantas, oficinas, almacenes y zonas críticas con enfoque preventivo y operativo.</p>
+<ul class="list-check space-y-3"><li><i class="fas fa-check-circle"></i><span>Control de plagas y vectores</span></li><li><i class="fas fa-check-circle"></i><span>Desinfección y desodorización de ambientes</span></li><li><i class="fas fa-check-circle"></i><span>Aplicaciones para oficinas, almacenes y áreas industriales</span></li><li><i class="fas fa-check-circle"></i><span>Programas periódicos o intervenciones puntuales</span></li></ul>
+<a class="btn-p px-8 py-4 inline-flex items-center gap-2 text-base" href="https://wa.me/51972453038?text=Hola%2C%20quiero%20cotizar%20Saneamiento" target="_blank">Pedir cotización<i class="fas fa-arrow-right"></i></a>
+</div>
+<div class="service-photo rev-r"><img alt="Saneamiento" src="assets/img_8.webp"/></div></div></div></section>
+<section class="py-24 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-14 rev">
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Cómo trabajamos</span>
+<div class="sdiv mx-auto mt-2 mb-5"></div>
+<h2 class="text-4xl font-black text-gf">Un proceso simple, sin burocracia</h2>
+<p class="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">Buscamos que coordinar con MRS sea rápido y claro desde la primera llamada hasta la entrega final de documentos.</p>
+</div>
+<div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+<div class="process-card rounded-3xl p-7"><div class="process-num mb-5">01</div><h3 class="font-extrabold text-gf text-lg mb-2">Nos contacta</h3><p class="text-gray-500 text-sm">Recibimos su consulta por llamada, WhatsApp o correo y entendemos qué necesita.</p></div>
+<div class="process-card rounded-3xl p-7"><div class="process-num mb-5">02</div><h3 class="font-extrabold text-gf text-lg mb-2">Le cotizamos</h3><p class="text-gray-500 text-sm">Le damos una propuesta clara y, si hace falta, coordinamos visita o evaluación previa.</p></div>
+<div class="process-card rounded-3xl p-7"><div class="process-num mb-5">03</div><h3 class="font-extrabold text-gf text-lg mb-2">Ejecutamos</h3><p class="text-gray-500 text-sm">Llega nuestro equipo con EPP, unidad operativa y coordinación lista para trabajar.</p></div>
+<div class="process-card rounded-3xl p-7"><div class="process-num mb-5">04</div><h3 class="font-extrabold text-gf text-lg mb-2">Entregamos respaldo</h3><p class="text-gray-500 text-sm">Cerramos con manifiestos, certificados o reportes para que todo quede documentado.</p></div>
+</div>
+<div class="text-center mt-14 rev"><a class="btn-p px-10 py-4 inline-flex items-center gap-2 text-base" href="https://wa.me/51972453038?text=Hola%2C%20quiero%20asesor%C3%ADa%20sobre%20sus%20servicios" target="_blank">Solicitar asesoría <i class="fas fa-arrow-right"></i></a></div>
+</div>
+</section>
+</div><!-- /servicios -->
+<!-- ════════════════════════════
+     PAGE: CONTACTO
+════════════════════════════ -->
+<div class="page" id="page-contacto">
+<section class="relative py-28 overflow-hidden">
+<div class="absolute inset-0"><img alt="Contacto MRS" class="w-full h-full object-cover" src="assets/img_6.webp"/></div>
+<div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(10,38,26,.86) 0%,rgba(12,52,34,.74) 40%,rgba(13,61,40,.66) 100%);"></div>
+<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+<div class="page-hero-card inline-flex items-center gap-3 px-5 py-2 rounded-full mb-6"><i class="fas fa-headset text-gl"></i><span class="text-sm font-bold tracking-widest uppercase">Contacto</span></div>
+<h1 class="text-5xl xl:text-6xl font-black leading-tight">Hablemos de su operación.<br/><span class="hgrad">Le respondemos rápido</span></h1>
+<p class="mt-6 text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">Cuéntenos qué tipo de residuos o servicio necesita y le ayudamos a definir la mejor solución, con una cotización clara y una respuesta práctica.</p>
+<div class="crumb mt-8 justify-center">Inicio <i class="fas fa-angle-right text-xs"></i> <span>Contacto</span></div>
+</div>
+</section>
+
+<section class="py-16 bg-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+<a class="contact-box rounded-3xl p-6 text-center rev d1" href="tel:+51972453038"><div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-phone text-white text-xl"></i></div><h4 class="font-bold text-gf mb-2">Teléfonos</h4><p class="text-sm text-gray-500">+51 972 453 038</p><p class="text-sm text-gray-500">+51 961 707 644</p><p class="text-sm text-gray-500">+51 933 980 286</p></a>
+<a class="contact-box rounded-3xl p-6 text-center rev d2" href="mailto:mrsambiental@hotmail.com"><div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-envelope text-white text-xl"></i></div><h4 class="font-bold text-gf mb-2">Correo</h4><p class="text-sm text-gray-500 break-all">mrsambiental@hotmail.com</p><p class="text-xs text-gray-400 mt-2">Respuesta el mismo día hábil</p></a>
+<div class="contact-box rounded-3xl p-6 text-center rev d3"><div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);"><i class="fas fa-map-marker-alt text-white text-xl"></i></div><h4 class="font-bold text-gf mb-2">Nuestras sedes</h4><p class="text-xs text-gray-500"><strong class="text-gf">Lurín:</strong> Antigua Panamericana Sur KM 35</p><p class="text-xs text-gray-500 mt-1"><strong class="text-gf">Asia:</strong> MZ K LT 5 Anexo La Joya, Cañete</p></div>
+<a class="contact-dark rounded-3xl p-6 text-center rev d4" href="https://wa.me/51972453038" target="_blank"><div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/20 flex items-center justify-center"><i class="fab fa-whatsapp text-white text-3xl"></i></div><h4 class="font-bold text-white mb-2">WhatsApp directo</h4><p class="text-gl text-sm font-semibold">+51 972 453 038</p><p class="text-gray-200 text-xs mt-2">Abra el chat y cuéntenos su necesidad</p></a>
+</div>
+</div>
+</section>
+
+<section class="py-20 bg-gray-50 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-14 items-start">
+<div class="rev-l">
+<span class="text-gl font-bold text-sm tracking-widest uppercase">Formulario</span>
+<div class="sdiv mt-2 mb-4"></div>
+<h2 class="text-3xl font-black text-gf mb-2">Cuéntenos qué necesita</h2>
+<p class="text-gray-400 text-sm mb-8">Mientras más contexto nos comparta, más precisa será la propuesta que le enviaremos.</p>
+<form class="space-y-5" id="cform" onsubmit="handleForm(event)">
+<div class="grid sm:grid-cols-2 gap-5">
+<div><label class="block text-sm font-bold text-gf mb-2">Su nombre *</label><input class="fi" placeholder="Carlos Mendoza" required="" type="text"/></div>
+<div><label class="block text-sm font-bold text-gf mb-2">Empresa *</label><input class="fi" placeholder="Nombre de su empresa" required="" type="text"/></div>
+</div>
+<div class="grid sm:grid-cols-2 gap-5">
+<div><label class="block text-sm font-bold text-gf mb-2">Correo *</label><input class="fi" placeholder="correo@empresa.com" required="" type="email"/></div>
+<div><label class="block text-sm font-bold text-gf mb-2">Teléfono / WhatsApp *</label><input class="fi" placeholder="+51 9XX XXX XXX" required="" type="tel"/></div>
+</div>
+<div><label class="block text-sm font-bold text-gf mb-2">Sede más cercana</label><select class="fi fsel"><option disabled="" selected="" value="">Seleccione...</option><option>Lurín - Lima (Sede Principal)</option><option>Asia - Cañete (Segunda Sede)</option><option>Indiferente / No sé</option></select></div>
+<div><label class="block text-sm font-bold text-gf mb-2">Servicio que necesita *</label><select class="fi fsel" required=""><option disabled="" selected="" value="">Seleccione...</option><option>Gestión Integral de Residuos Sólidos</option><option>Comercialización de Residuos</option><option>Destrucción Notarial</option><option>Limpieza de Espacios Confinados</option><option>Residuos Peligrosos</option><option>Saneamiento Ambiental</option><option>No estoy seguro — quiero asesoría</option></select></div>
+<div><label class="block text-sm font-bold text-gf mb-3">¿Con qué urgencia?</label><div class="grid grid-cols-3 gap-3"><label class="flex items-center justify-center gap-2 border-2 border-gray-200 rounded-xl px-3 py-2.5 cursor-pointer hover:border-gf transition-colors text-xs font-semibold text-gray-500 has-[:checked]:border-gf has-[:checked]:text-gf has-[:checked]:bg-gf/5"><input checked="" class="accent-gf" name="urg" type="radio" value="normal"/> Sin apuro</label><label class="flex items-center justify-center gap-2 border-2 border-gray-200 rounded-xl px-3 py-2.5 cursor-pointer hover:border-gf transition-colors text-xs font-semibold text-gray-500 has-[:checked]:border-gf has-[:checked]:text-gf has-[:checked]:bg-gf/5"><input class="accent-gf" name="urg" type="radio" value="medium"/> Esta semana</label><label class="flex items-center justify-center gap-2 border-2 border-gray-200 rounded-xl px-3 py-2.5 cursor-pointer hover:border-gf transition-colors text-xs font-semibold text-gray-500 has-[:checked]:border-gf has-[:checked]:text-gf has-[:checked]:bg-gf/5"><input class="accent-gf" name="urg" type="radio" value="urgent"/> Urgente</label></div></div>
+<div><label class="block text-sm font-bold text-gf mb-2">Cuéntenos más *</label><textarea class="fi resize-none" placeholder="¿Qué residuos genera? ¿Con qué frecuencia? ¿Dónde está su planta? ¿Requiere una visita?" required="" rows="5"></textarea></div>
+<div class="flex items-start gap-3"><input class="mt-0.5 accent-gf w-4 h-4 flex-shrink-0" id="prv" required="" type="checkbox"/><label class="text-xs text-gray-400 cursor-pointer" for="prv">Acepto que MRS use mis datos para contactarme sobre este requerimiento.</label></div>
+<button class="btn-p shine w-full py-4 flex items-center justify-center gap-2 text-base" id="sbtn" type="submit"><i class="fas fa-paper-plane"></i> Enviar consulta</button>
+</form>
+<div class="hidden mt-6 bg-green-50 border border-green-200 rounded-2xl p-6 text-center" id="fsuccess"><div class="w-16 h-16 rounded-full bg-gf flex items-center justify-center mx-auto mb-4"><i class="fas fa-check text-white text-2xl"></i></div><h4 class="text-gf font-extrabold text-lg mb-2">¡Mensaje recibido!</h4><p class="text-gray-500 text-sm">Nuestro equipo le responderá hoy o mañana en horario hábil.</p><a class="mt-4 inline-flex items-center gap-2 bg-green-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold" href="https://wa.me/51972453038" target="_blank"><i class="fab fa-whatsapp"></i> También puede escribirnos al WhatsApp</a></div>
+</div>
+<div class="rev-r space-y-6">
+<div class="rounded-[2rem] overflow-hidden shadow-2xl h-80"><img alt="Atención y coordinación MRS" class="w-full h-full object-cover" src="assets/img_6.webp"/></div>
+<div class="contact-box rounded-3xl p-6">
+<div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-gf flex items-center justify-center flex-shrink-0"><i class="fas fa-bolt text-white"></i></div><div><p class="font-bold text-gf">Respuesta rápida</p><p class="text-gray-500 text-sm mt-1">Atendemos consultas comerciales y operativas con coordinación directa y sin rodeos.</p></div></div>
+</div>
+<div class="grid sm:grid-cols-2 gap-5">
+<div class="contact-box rounded-3xl p-6"><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-gl flex items-center justify-center"><i class="fas fa-map-marker-alt text-white text-sm"></i></div><div><p class="font-bold text-gf text-sm">Sede Principal — Lurín</p><p class="text-gl text-xs font-semibold">Lima Sur</p></div></div><p class="text-gray-500 text-sm leading-relaxed"><strong class="text-gf">Ant. Panamericana Sur KM 35 Lt 06</strong><br/>Ladrillera San Pedro — Lurín, Lima</p><a class="inline-flex mt-4 text-sm font-semibold text-gf hover:text-gl transition-colors" href="tel:+51972453038">Llamar a esta sede</a></div>
+<div class="contact-box rounded-3xl p-6"><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-gl flex items-center justify-center"><i class="fas fa-map-marker-alt text-white text-sm"></i></div><div><p class="font-bold text-gf text-sm">Segunda Sede — Asia</p><p class="text-gl text-xs font-semibold">Cañete</p></div></div><p class="text-gray-500 text-sm leading-relaxed"><strong class="text-gf">MZ K LT 5 Anexo La Joya</strong><br/><span class="text-xs text-gray-400">(Antes MZ K LT 4)</span><br/>Asia — Cañete, Lima</p><a class="inline-flex mt-4 text-sm font-semibold text-gf hover:text-gl transition-colors" href="https://wa.me/51933980286" target="_blank">Consultar esta sede</a></div>
+</div>
+<div class="contact-dark rounded-3xl p-6"><p class="text-lg font-extrabold text-white">¿Prefiere una coordinación rápida?</p><p class="text-gray-200 text-sm mt-2">Escríbanos por WhatsApp y cuéntenos el tipo de servicio, la ubicación y la urgencia. Le orientamos de inmediato.</p><a class="mt-5 inline-flex items-center gap-2 bg-white text-gf px-5 py-3 rounded-xl font-bold" href="https://wa.me/51972453038" target="_blank">Abrir WhatsApp <i class="fas fa-arrow-right"></i></a></div>
+</div>
+</div>
+</div>
+</section>
+</div><!-- /contacto -->
+<!-- FOOTER -->
+<footer class="text-white pt-16 pb-8" style="background:#0d1a12;">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+<div>
+<div class="cursor-pointer mb-5" onclick="navigateTo('home')">
+<svg height="56" viewbox="0 0 500 186" width="148" xmlns="http://www.w3.org/2000/svg">
+<circle cx="52" cy="93" fill="#1a6b3c" r="50"></circle>
+<line stroke="white" stroke-linecap="round" stroke-width="3.5" x1="52" x2="52" y1="115" y2="128"></line>
+<path d="M52 68 C52 68 35 80 35 94 C35 104 43 112 52 112 C52 112 52 90 52 68Z" fill="white"></path>
+<path d="M52 68 C52 68 69 80 69 94 C69 104 61 112 52 112 C52 112 52 90 52 68Z" fill="white" opacity=".7"></path>
+<path d="M118 62 L118 124 L135 124 L135 86 L154 110 L173 86 L173 124 L190 124 L190 62 L173 62 L154 88 L135 62 Z" fill="white"></path>
+<path d="M204 62 L204 124 L221 124 L221 100 L235 100 L254 124 L274 124 L253 98 C263 93 267 84 267 73 C267 63 259 62 244 62 Z" fill="white"></path>
+<path d="M221 62 L244 62 C252 62 252 85 244 85 L221 85 Z" fill="white"></path>
+<path d="M288 62 C270 62 262 70 262 80 C262 102 300 96 300 108 C300 116 288 118 272 112 L272 126 C280 130 304 132 312 118 C320 104 282 96 282 84 C282 76 294 76 308 80 L308 66 C302 63 295 62 288 62Z" fill="white"></path>
+<ellipse cx="314" cy="72" fill="#6abf4b" rx="19" ry="12" transform="rotate(-22 314 72)"></ellipse>
+<text fill="#6abf4b" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="600" letter-spacing=".3" x="118" y="162">Manejo de Residuos</text>
+</svg>
+</div>
+<p class="text-gray-400 text-sm leading-relaxed">Soluciones ambientales para industrias: recolección, valorización, saneamiento y soporte documental.</p>
+<div class="flex gap-3 mt-5">
+<a class="w-9 h-9 bg-white/10 hover:bg-green-500 rounded-lg flex items-center justify-center transition-colors" href="https://wa.me/51972453038" target="_blank"><i class="fab fa-whatsapp text-sm"></i></a>
+<a class="w-9 h-9 bg-white/10 hover:bg-gf rounded-lg flex items-center justify-center transition-colors" href="mailto:mrsambiental@hotmail.com"><i class="fas fa-envelope text-sm"></i></a>
+<a class="w-9 h-9 bg-white/10 hover:bg-gf rounded-lg flex items-center justify-center transition-colors" href="tel:+51972453038"><i class="fas fa-phone text-sm"></i></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-sm uppercase tracking-widest text-gray-500 mb-5">Secciones</h4>
+<ul class="space-y-3">
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('home');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Inicio</a></li>
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('nosotros');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Quiénes somos</a></li>
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('servicios');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Servicios</a></li>
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('contacto');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Contacto</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-sm uppercase tracking-widest text-gray-500 mb-5">Servicios</h4>
+<ul class="space-y-3">
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('servicios');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Gestión de Residuos</a></li>
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('servicios');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Comercialización</a></li>
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('servicios');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Destrucción Notarial</a></li>
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('servicios');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Espacios Confinados</a></li>
+<li><a class="text-gray-400 text-sm hover:text-gl transition-colors flex items-center gap-2" href="#" onclick="navigateTo('servicios');return false;"><i class="fas fa-chevron-right text-xs text-gl/40"></i>Residuos Peligrosos</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-sm uppercase tracking-widest text-gray-500 mb-5">Nuestras Sedes</h4>
+<div class="space-y-4">
+<div class="p-3 bg-white/5 rounded-xl">
+<p class="text-gl text-xs font-bold uppercase tracking-wide mb-1">Lurín — Lima</p>
+<p class="text-gray-400 text-xs">Ant. Panamericana Sur KM 35 Lt 06, Ladrillera San Pedro</p>
+<a class="text-gray-400 text-xs hover:text-gl transition-colors mt-1 block" href="tel:+51972453038">+51 972 453 038</a>
+</div>
+<div class="p-3 bg-white/5 rounded-xl">
+<p class="text-gl text-xs font-bold uppercase tracking-wide mb-1">Asia — Cañete</p>
+<p class="text-gray-400 text-xs">MZ K LT 5 Anexo La Joya (antes MZ K LT 4)</p>
+<a class="text-gray-400 text-xs hover:text-gl transition-colors mt-1 block" href="tel:+51933980286">+51 933 980 286</a>
+</div>
+<a class="flex items-center gap-2 text-gray-400 text-xs hover:text-gl transition-colors" href="mailto:mrsambiental@hotmail.com"><i class="fas fa-envelope text-gl"></i>mrsambiental@hotmail.com</a>
+<div class="flex items-center gap-2"><i class="fas fa-user text-gl text-sm flex-shrink-0"></i><div><p class="text-white text-sm font-bold"></p><p class="text-gray-500 text-xs">Gerente General</p></div></div>
+</div>
+</div>
+</div>
+<div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="text-gray-500 text-sm">© 2024 <span class="text-gl font-semibold">MRS - Manejo de Residuos Sólidos</span>. Todos los derechos reservados.</p>
+<div class="flex items-center gap-3">
+<span class="text-gray-500 text-xs">Reg. MINAM N° EO-RS-19-150502</span>
+<i class="fas fa-leaf text-gl text-sm"></i>
+</div>
+</div>
+</div>
+</footer>
+<!-- WHATSAPP -->
+<a aria-label="WhatsApp" class="wa fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-2xl" href="https://wa.me/51972453038?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank">
+<i class="fab fa-whatsapp text-white text-3xl"></i>
+</a>
+<!-- BACK TO TOP -->
+<button class="fixed bottom-24 right-6 z-50 w-11 h-11 rounded-full text-white flex items-center justify-center shadow-xl opacity-0 transition-all duration-300 hover:scale-110" id="btop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="background:linear-gradient(135deg,#1a6b3c,#6abf4b);">
+<i class="fas fa-chevron-up text-sm"></i>
+</button>
+<script>
+/* ── CARGAR FOTOS REALES ── */
+/* Las fotos del camión y residuos se cargan como data URL desde las imágenes proporcionadas */
+window.addEventListener('load', function(){
+    /* Intentar cargar foto camión desde URL relativa o base64 */
+    /* Como estamos en HTML puro, usamos las imágenes de Unsplash como fallback garantizado */
+    document.querySelectorAll('#truck-photo, #res-photo').forEach(img => {
+        img.onerror = function(){
+            if(this.id === 'truck-photo'){
+                this.src = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85&fit=crop';
+            } else {
+                this.src = 'https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=800&q=85&fit=crop';
+            }
+        };
+    });
+});
+
+/* ROUTER */
+const PAGES=['home','nosotros','servicios','contacto'];
+function navigateTo(id){
+    PAGES.forEach(p=>{const e=document.getElementById('page-'+p);if(e)e.classList.remove('active');});
+    const t=document.getElementById('page-'+id);
+    if(t)t.classList.add('active');
+    updateNav(id);
+    window.scrollTo({top:0,behavior:'smooth'});
+    history.pushState({},'',id==='home'?'#':'#'+id);
+    setTimeout(reveal,100);
+}
+function updateNav(id){
+    const m={home:0,nosotros:1,servicios:2,contacto:3};
+    document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+    const ls=document.querySelectorAll('.nav-link');
+    if(ls[m[id]])ls[m[id]].classList.add('active');
+}
+window.addEventListener('load',()=>{
+    const h=location.hash.replace('#','');
+    if(PAGES.includes(h))navigateTo(h);
+    init();
+});
+window.addEventListener('popstate',()=>{
+    const h=location.hash.replace('#','');
+    if(PAGES.includes(h))navigateTo(h);
+});
+
+/* MENU */
+let mo=false;
+function toggleMenu(){mo=!mo;document.getElementById('mobm').classList.toggle('open',mo);document.getElementById('hami').className=mo?'fas fa-times text-xl':'fas fa-bars text-xl';}
+function closeMenu(){mo=false;document.getElementById('mobm').classList.remove('open');document.getElementById('hami').className='fas fa-bars text-xl';}
+
+/* SCROLL */
+window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);
+    document.getElementById('btop').style.opacity=window.scrollY>500?'1':'0';
+    reveal();
+});
+
+/* PARTICLES */
+function particles(){
+    const c=document.getElementById('ptc');if(!c)return;
+    for(let i=0;i<18;i++){
+        const p=document.createElement('div');p.className='ptc';
+        const sz=Math.random()*14+5;
+        const cls=['rgba(106,191,75','rgba(255,255,255','rgba(26,107,60'];
+        const cl=cls[Math.floor(Math.random()*cls.length)];
+        p.style.cssText=`width:${sz}px;height:${sz}px;background:${cl},.2);left:${Math.random()*100}%;bottom:-5%;animation-duration:${Math.random()*15+9}s;animation-delay:${Math.random()*7}s;`;
+        c.appendChild(p);
+    }
+}
+
+/* HERO ENTRANCE */
+function heroIn(){
+    const els=[{s:'#hb',d:0},{s:'#ht',d:160},{s:'#hslogan',d:290},{s:'#hd',d:320},{s:'#hbtns',d:450},{s:'#hct',d:560}];
+    els.forEach(({s,d})=>{
+        const e=document.querySelector(s);if(!e)return;
+        e.style.cssText='opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease;';
+        setTimeout(()=>{e.style.opacity='1';e.style.transform='translateY(0)';},d+200);
+    });
+    document.querySelectorAll('#hst .stc').forEach((el,i)=>{
+        el.style.cssText='opacity:0;transform:translateY(42px);transition:opacity .7s ease,transform .7s ease;';
+        setTimeout(()=>{el.style.opacity='1';el.style.transform='translateY(0)';},700+i*150);
+    });
+}
+
+/* REVEAL */
+function reveal(){
+    document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el=>{
+        if(el.getBoundingClientRect().top<window.innerHeight-65)el.classList.add('on');
+    });
+}
+
+/* COUNTER */
+function counters(){
+    document.querySelectorAll('.ctr').forEach(el=>{
+        const t=parseInt(el.dataset.target);let c=0,step=t/55;
+        const iv=setInterval(()=>{c+=step;if(c>=t){c=t;clearInterval(iv);}el.textContent='+'+Math.floor(c);},28);
+    });
+}
+
+/* FORM */
+function handleForm(e){
+    e.preventDefault();
+    const b=document.getElementById('sbtn');
+    b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Enviando...';b.disabled=true;
+    setTimeout(()=>{document.getElementById('cform').style.display='none';document.getElementById('fsuccess').classList.remove('hidden');},2000);
+}
+
+/* INIT */
+function init(){particles();heroIn();reveal();setTimeout(counters,1000);}
+</script>
+</body>
+</html>
